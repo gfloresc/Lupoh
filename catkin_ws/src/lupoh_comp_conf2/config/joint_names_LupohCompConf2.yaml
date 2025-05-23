@@ -1,0 +1,1 @@
+controller_joint_names: ['', 'FR_H', 'FR_F', 'FR_LF', 'FR_T', 'FR_LP', 'FL_H', 'FL_F', 'FL_LF', 'FL_T', 'FL_LP', 'BR_H', 'BR_F', 'BR_LF', 'BR_T', 'BR_LP', 'BL_H', 'BL_F', 'BL_LF', 'BL_T', 'BL_LP', ]

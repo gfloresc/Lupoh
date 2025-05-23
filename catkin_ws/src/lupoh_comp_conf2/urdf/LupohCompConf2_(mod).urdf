@@ -1,0 +1,2081 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="LupohCompConf2"
+  xmlns:xacro="http://www.ros.org/wiki/xacro">
+  
+  <!-- Var -->
+  <xacro:property name="lff" value= " 0.177 " /> <!-- l1= lff-->
+  <xacro:property name="lft" value= " 0.175 " /> <!-- l2= lft-->
+  <xacro:property name="lbf" value= " 0.177 " /> <!-- l1= lbf-->
+  <xacro:property name="lbt" value= " 0.175 " /> <!-- l2= lbt-->
+  
+  
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.00162398340488169 3.42491560066246E-17 0.518804065991872"
+        rpy="0 0 0" />
+      <mass
+        value="5.70457549253014" />
+      <inertia
+        ixx="0.00815087960246023"
+        ixy="8.93896582789549E-08"
+        ixz="-4.28232153997346E-19"
+        iyy="0.00914749769802613"
+        iyz="2.49957982277964E-19"
+        izz="0.0122005981012035" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/base_link_2.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.75 0.0 0.0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/base_link_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="Link1_FR_H">
+    <inertial>
+      <origin
+        xyz="0.0069637 -0.066048 0.00025612"
+        rpy="0 0 0" />
+      <mass
+        value="2.4033" />
+      <inertia
+        ixx="0.0027697"
+        ixy="-1.8027E-08"
+        ixz="4.1055E-06"
+        iyy="0.0019033"
+        iyz="7.0281E-07"
+        izz="0.0019432" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link1_FR_H.STL" />
+      </geometry>  
+      <material name="blue"/> 
+    </visual>
+    <material name="blue"/> 
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link1_FR_H.STL" />
+      </geometry>
+    </collision>
+  <material name="blue"/> 
+  </link>
+  <joint
+    name="FR_H"
+    type="revolute">
+    <origin
+      xyz="0.10795 -0.088 0.524"
+      rpy="3.1416 0 -1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="Link1_FR_H" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-3"
+      upper="3"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link2_FR_F">
+    <inertial>
+      <origin
+        xyz="0.0092175271259459 0.043465463123217 0.0360087235348119"
+        rpy="0 0 0" />
+      <mass
+        value="0.672210286227452" />
+      <inertia
+        ixx="0.00248831978040102"
+        ixy="-0.000169887100002997"
+        ixz="-3.75880108667659E-05"
+        iyy="0.000821102813510288"
+        iyz="0.000129418135981625"
+        izz="0.00302345593884191" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link2_FR_F.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link2_FR_F_C.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FR_F"
+    type="revolute">
+    <origin
+      xyz="0.0513 -0.066 0"
+      rpy="1.5708 0 1.5708" />
+    <parent
+      link="Link1_FR_H" />
+    <child
+      link="Link2_FR_F" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3"
+      upper="3"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link_FR_LF">
+    <inertial>
+      <origin
+        xyz="-0.0274999999999203 0.0262551621814618 0.0508861415865357"
+        rpy="0 0 0" />
+      <mass
+        value="0.119581105076565" />
+      <inertia
+        ixx="9.21915522379764E-06"
+        ixy="2.88302928628129E-12"
+        ixz="-4.70985745901504E-21"
+        iyy="2.37231528801615E-05"
+        iyz="1.98203901382817E-21"
+        izz="1.71500485646794E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_FR_LF.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_FR_LF.STL" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <joint
+    name="FR_LF"
+    type="fixed">
+    <origin
+      xyz="0.05625 ${lff-0.2+0.1725} 0.0093448"
+      rpy="1.5708 0 -1.5708" />
+    <parent
+      link="Link2_FR_F" />
+    <child
+      link="Link_FR_LF" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  
+  
+  
+  <!--joint
+    name="FR_LF"
+    type="prismatic">
+    <origin
+      xyz="0.05625 0.1725 0.0093448"
+      rpy="1.5708 0 -1.5708" />
+    <parent
+      link="Link2_FR_F" />
+    <child
+      link="Link_FR_LF" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-1"
+      upper="1"
+      effort="500"
+      velocity="20" />
+  </joint-->
+  
+  
+  
+  
+  <link
+    name="Link3_FR_T">
+    <inertial>
+      <origin
+        xyz="0.0238910243632951 0.00577015766137562 -2.29115615368869E-10"
+        rpy="0 0 0" />
+      <mass
+        value="0.0851808014243649" />
+      <inertia
+        ixx="2.86038538737977E-05"
+        ixy="5.07421036406271E-07"
+        ixz="-4.82691158469585E-13"
+        iyy="2.48142541805787E-05"
+        iyz="-3.28356056406602E-13"
+        izz="3.73740648630841E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link3_FR_T.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link3_FR_T.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FR_T"
+    type="revolute">
+    <origin
+      xyz="-0.0275 0 0.05525"
+      rpy="0 0 1.5708" />
+    <parent
+      link="Link_FR_LF" />
+    <child
+      link="Link3_FR_T" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-3"
+      upper="3"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link_FR_LP">
+    <inertial>
+      <origin
+        xyz="2.66453525910038E-15 5.4678483962789E-15 -0.132939440318164"
+        rpy="0 0 0" />
+      <mass
+        value="0.100037985047998" />
+      <inertia
+        ixx="0.000183492850220948"
+        ixy="-5.22866007544461E-21"
+        ixz="-1.33317054680933E-19"
+        iyy="0.000183492850220948"
+        iyz="7.93791909326937E-20"
+        izz="8.43481581241463E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_FR_LP.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_FR_LP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <joint
+    name="FR_LP"
+    type="fixed">
+    <origin
+      xyz="0.021755 ${lft-0.2+0.017163} 0"
+      rpy="1.5708 1.5708 0" />
+    <parent
+      link="Link3_FR_T" />
+    <child
+      link="Link_FR_LP" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  
+  
+  <!--joint
+    name="FR_LP"
+    type="prismatic">
+    <origin
+      xyz="0.021755 0.017163 0"
+      rpy="1.5708 1.5708 0" />
+    <parent
+      link="Link3_FR_T" />
+    <child
+      link="Link_FR_LP" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1"
+      upper="1"
+      effort="5000"
+      velocity="20" />
+  </joint-->
+  
+  
+  
+  
+  
+  <link
+    name="Link_PFR">
+    <inertial>
+      <origin
+        xyz="-2.77555756156289E-17 6.42819131257966E-14 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00626689772006705" />
+      <inertia
+        ixx="1.67291329821448E-06"
+        ixy="0"
+        ixz="0"
+        iyy="1.67291329821448E-06"
+        iyz="0"
+        izz="1.67291329821448E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_PFR.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_PFR.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Paw_FR"
+    type="fixed">
+    <origin
+      xyz="0 0 -0.18284"
+      rpy="1.5708 0 3.1416" />
+    <parent
+      link="Link_FR_LP" />
+    <child
+      link="Link_PFR" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="Link4_FL_H">
+    <inertial>
+      <origin
+        xyz="0.0069637 0.066061 0.00025612"
+        rpy="0 0 0" />
+      <mass
+        value="2.4033" />
+      <inertia
+        ixx="0.0027697"
+        ixy="9.6204E-08"
+        ixz="4.1055E-06"
+        iyy="0.0019033"
+        iyz="7.0281E-07"
+        izz="0.0019432" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link4_FL_H.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link4_FL_H.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FL_H"
+    type="revolute">
+    <origin
+      xyz="0.10795 0.088 0.524"
+      rpy="3.1416 0 1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="Link4_FL_H" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-3"
+      upper="3"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link5_FL_F">
+    <inertial>
+      <origin
+        xyz="0.00921753983350312 0.0434654761244924 -0.0360087265492605"
+        rpy="0 0 0" />
+      <mass
+        value="0.672210204431699" />
+      <inertia
+        ixx="0.00248831965854055"
+        ixy="-0.000169886350259805"
+        ixz="3.75881170063519E-05"
+        iyy="0.000821102154218571"
+        iyz="-0.000129417919079478"
+        izz="0.00302345479001629" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link5_FL_F.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link5_FL_F_C.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FL_F"
+    type="revolute">
+    <origin
+      xyz="0.0513 0.066 0"
+      rpy="1.5708 0 -1.5708" />
+    <parent
+      link="Link4_FL_H" />
+    <child
+      link="Link5_FL_F" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3"
+      upper="3"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link_FL_LF">
+    <inertial>
+      <origin
+        xyz="-0.0275 0.026255162181462 0.0508861415865357"
+        rpy="0 0 0" />
+      <mass
+        value="0.119581105076565" />
+      <inertia
+        ixx="9.21915522379765E-06"
+        ixy="2.88302928229885E-12"
+        ixz="8.01252054641185E-21"
+        iyy="2.37231528801615E-05"
+        iyz="-1.20437497187721E-21"
+        izz="1.71500485646794E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_FL_LF.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_FL_LF.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FL_LF"
+    type="fixed">
+    <origin
+      xyz="0.05625 ${lff-0.2+0.1725} -0.061855"
+      rpy="1.5708 0 -1.5708" />
+    <parent
+      link="Link5_FL_F" />
+    <child
+      link="Link_FL_LF" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-100"
+      upper="100"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link6_FL_T">
+    <inertial>
+      <origin
+        xyz="-0.0286192999996248 -0.00577015766145272 2.2911744723686E-10"
+        rpy="0 0 0" />
+      <mass
+        value="0.0851808014243647" />
+      <inertia
+        ixx="2.86038538737976E-05"
+        ixy="-5.07421036406271E-07"
+        ixz="4.82691158767505E-13"
+        iyy="2.48142541805787E-05"
+        iyz="-3.28356048286982E-13"
+        izz="3.7374064863084E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link6_FL_T.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link6_FL_T.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FL_T"
+    type="revolute">
+    <origin
+      xyz="-0.0275 0 0.05525"
+      rpy="0 0 -1.5708" />
+    <parent
+      link="Link_FL_LF" />
+    <child
+      link="Link6_FL_T" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-3"
+      upper="3"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link_FL_LP">
+    <inertial>
+      <origin
+        xyz="-1.66533453693773E-16 -5.55111512312578E-17 -0.132939440318302"
+        rpy="0 0 0" />
+      <mass
+        value="0.100037985047998" />
+      <inertia
+        ixx="0.000183492850220948"
+        ixy="-4.94796474163893E-21"
+        ixz="-1.33322750832168E-19"
+        iyy="0.000183492850220948"
+        iyz="7.98129366763577E-20"
+        izz="8.43481581241464E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_FL_LP.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_FL_LP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FL_LP"
+    type="fixed"> 
+    <origin
+      xyz="-0.030755 ${-lft+0.2+-0.017163} 0"
+      rpy="1.5708 1.5708 3.141516" />
+    <parent
+      link="Link6_FL_T" />
+    <child
+      link="Link_FL_LP" />
+    <axis
+      xyz="0 0 1" />
+    <!--limit
+      lower="-100"
+      upper="100"
+      effort="50"
+      velocity="20" /-->
+  </joint>
+  <link
+    name="Link_PFL">
+    <inertial>
+      <origin
+        xyz="0 -7.34273752911463E-14 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00626689772006705" />
+      <inertia
+        ixx="1.67291329821448E-06"
+        ixy="0"
+        ixz="0"
+        iyy="1.67291329821448E-06"
+        iyz="0"
+        izz="1.67291329821448E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_PFL.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_PFL.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Paw_FL"
+    type="fixed">
+    <origin
+      xyz="0 0 -0.18284"
+      rpy="1.5708 0 3.1416" />
+    <parent
+      link="Link_FL_LP" />
+    <child
+      link="Link_PFL" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="Link7_BR_H">
+    <inertial>
+      <origin
+        xyz="0.0069637 0.066061 0.00025612"
+        rpy="0 0 0" />
+      <mass
+        value="2.4033" />
+      <inertia
+        ixx="0.0027697"
+        ixy="9.6204E-08"
+        ixz="4.1055E-06"
+        iyy="0.0019033"
+        iyz="7.0281E-07"
+        izz="0.0019432" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link7_BR_H.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link7_BR_H.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BR_H"
+    type="revolute">
+    <origin
+      xyz="-0.10795 -0.088 0.524"
+      rpy="3.1416 0 -1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="Link7_BR_H" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-3"
+      upper="3"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link8_BR_F">
+    <inertial>
+      <origin
+        xyz="0.0092175271259459 0.0434654631232168 0.036008723534812"
+        rpy="0 0 0" />
+      <mass
+        value="0.672210286227452" />
+      <inertia
+        ixx="0.00248831978040102"
+        ixy="-0.000169887100002996"
+        ixz="-3.75880108667655E-05"
+        iyy="0.000821102813510288"
+        iyz="0.000129418135981626"
+        izz="0.00302345593884191" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link8_BR_F.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link8_BR_F_C.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BR_F"
+    type="revolute">
+    <origin
+      xyz="0.0513 0.066 0"
+      rpy="1.5708 0 1.5708" />
+    <parent
+      link="Link7_BR_H" />
+    <child
+      link="Link8_BR_F" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3"
+      upper="3"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link_BR_LF">
+    <inertial>
+      <origin
+        xyz="-0.0274999999999638 0.026255162181462 0.0508861415865358"
+        rpy="0 0 0" />
+      <mass
+        value="0.119581105076565" />
+      <inertia
+        ixx="9.21915522379764E-06"
+        ixy="2.88302927500135E-12"
+        ixz="5.81543675100437E-21"
+        iyy="2.37231528801615E-05"
+        iyz="1.91905902112302E-21"
+        izz="1.71500485646794E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_BR_LF.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_BR_LF.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BR_LF"
+    type="fixed">
+    <origin
+      xyz="0.05625 ${lbf-0.2+0.1725} 0.0093448"
+      rpy="1.5708 0 -1.5708" />
+    <parent
+      link="Link8_BR_F" />
+    <child
+      link="Link_BR_LF" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-100"
+      upper="100"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link9_BR_T">
+    <inertial>
+      <origin
+        xyz="0.0238910243632993 0.00577015766141925 -1.43140527208985E-10"
+        rpy="0 0 0" />
+      <mass
+        value="0.0851808014243649" />
+      <inertia
+        ixx="2.86038538737977E-05"
+        ixy="5.07421036406285E-07"
+        ixz="-4.75129994123723E-13"
+        iyy="2.48142541805787E-05"
+        iyz="-5.15511809433646E-13"
+        izz="3.7374064863084E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link9_BR_T.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link9_BR_T.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BR_T"
+    type="revolute">
+    <origin
+      xyz="-0.0275 0 0.0552499875"
+      rpy="0 0 1.5707963267949" />
+    <parent
+      link="Link_BR_LF" />
+    <child
+      link="Link9_BR_T" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-3"
+      upper="3"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link_BR_LP">
+    <inertial>
+      <origin
+        xyz="-2.77555756156289E-16 5.71764857681956E-15 -0.132939440318097"
+        rpy="0 0 0" />
+      <mass
+        value="0.100037985047998" />
+      <inertia
+        ixx="0.000183492850220948"
+        ixy="-3.69510295879652E-21"
+        ixz="-2.70127984118407E-18"
+        iyy="0.000183492850220948"
+        iyz="7.34582662748004E-20"
+        izz="8.43481581241462E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_BR_LP.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_BR_LP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BR_LP"
+    type="fixed">
+    <origin
+      xyz="0.0217551621813688 ${lbt-0.2+0.0171625480650425} 0"
+      rpy="1.5707963267949 -1.5707963267949 0" />
+    <parent
+      link="Link9_BR_T" />
+    <child
+      link="Link_BR_LP" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-100"
+      upper="100"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link_PBR">
+    <inertial>
+      <origin
+        xyz="0 1.25857657629069E-13 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00626689772006705" />
+      <inertia
+        ixx="1.67291329821448E-06"
+        ixy="0"
+        ixz="0"
+        iyy="1.67291329821448E-06"
+        iyz="0"
+        izz="1.67291329821448E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_PBR.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_PBR.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Paw_BR"
+    type="fixed">
+    <origin
+      xyz="0 0 -0.1828374519348"
+      rpy="1.5707963267949 0 0" />
+    <parent
+      link="Link_BR_LP" />
+    <child
+      link="Link_PBR" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="Link10_BL_H">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="2.4033" />
+      <inertia
+        ixx="0.0027697"
+        ixy="-1.8027E-08"
+        ixz="4.1055E-06"
+        iyy="0.0019033"
+        iyz="7.0281E-07"
+        izz="0.0019432" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link10_BL_H.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link10_BL_H.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BL_H"
+    type="revolute">
+    <origin
+      xyz="-0.107950000000001 0.088 0.524"
+      rpy="3.14159265358979 0 1.5707963267949" />
+    <parent
+      link="base_link" />
+    <child
+      link="Link10_BL_H" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-3"
+      upper="3"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link11_BL_F">
+    <inertial>
+      <origin
+        xyz="0.0092175 0.043465 -0.036009"
+        rpy="0 0 0" />
+      <mass
+        value="0.67221" />
+      <inertia
+        ixx="0.0024883"
+        ixy="-0.00016989"
+        ixz="3.7588E-05"
+        iyy="0.0008211"
+        iyz="-0.00012942"
+        izz="0.0030235" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link11_BL_F.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link11_BL_F_C.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BL_F"
+    type="revolute">
+    <origin
+      xyz="0.0513000000000007 -0.0659999999999978 0"
+      rpy="1.5707963267949 0 -1.5707963267949" />
+    <parent
+      link="Link10_BL_H" />
+    <child
+      link="Link11_BL_F" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3"
+      upper="3"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link_BL_LF">
+    <inertial>
+      <origin
+        xyz="-0.0275 0.026255 0.050886"
+        rpy="0 0 0" />
+      <mass
+        value="0.11958" />
+      <inertia
+        ixx="9.2192E-06"
+        ixy="2.883E-12"
+        ixz="-1.532E-22"
+        iyy="2.3723E-05"
+        iyz="5.2873E-21"
+        izz="1.715E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_BL_LF.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_BL_LF.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BL_LF"
+    type="fixed">
+    <origin
+      xyz="0.0562499875000001 ${lbf-0.2+0.172497499984375} -0.0618551621814622"
+      rpy="1.5707963267949 0 -1.5707963267949" />
+    <parent
+      link="Link11_BL_F" />
+    <child
+      link="Link_BL_LF" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-100"
+      upper="100"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link12_BL_T">
+    <inertial>
+      <origin
+        xyz="-0.0286192999996247 -0.00577015766145816 2.29117363970133E-10"
+        rpy="0 0 0" />
+      <mass
+        value="0.0851808014243649" />
+      <inertia
+        ixx="2.86038538737979E-05"
+        ixy="-5.07421036406284E-07"
+        ixz="4.82691164946516E-13"
+        iyy="2.48142541805787E-05"
+        iyz="-3.28356066510064E-13"
+        izz="3.73740648630843E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link12_BL_T.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link12_BL_T.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BL_T"
+    type="revolute">
+    <origin
+      xyz="-0.0275000000000001 0 0.0552499875000052"
+      rpy="0 0 -1.5707963267949" />
+    <parent
+      link="Link_BL_LF" />
+    <child
+      link="Link12_BL_T" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-3"
+      upper="3"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link_BL_LP">
+    <inertial>
+      <origin
+        xyz="8.32667268468867E-16 -8.32667268468867E-17 -0.132939440318204"
+        rpy="0 0 0" />
+      <mass
+        value="0.100037985047998" />
+      <inertia
+        ixx="0.000183492850220948"
+        ixy="-4.6704570874164E-21"
+        ixz="-2.70250780862253E-18"
+        iyy="0.000183492850220948"
+        iyz="7.28473208122503E-20"
+        izz="8.43481581241463E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_BL_LP.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_BL_LP.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BL_LP"
+    type="fixed">
+    <origin
+      xyz="-0.030755162181561 ${-lbt+0.2+-0.0171625480650748} 0"
+      rpy="1.5707963267949 -1.5707963267949 3.141516" />
+    <parent
+      link="Link12_BL_T" />
+    <child
+      link="Link_BL_LP" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-100"
+      upper="100"
+      effort="50"
+      velocity="20" />
+  </joint>
+  <link
+    name="Link_PBL">
+    <inertial>
+      <origin
+        xyz="-2.77555756156289E-17 1.94427807187481E-14 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00626689772006705" />
+      <inertia
+        ixx="1.67291329821448E-06"
+        ixy="0"
+        ixz="0"
+        iyy="1.67291329821448E-06"
+        iyz="0"
+        izz="1.67291329821448E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_PBL.STL" />
+      </geometry>
+      <material
+        name="b">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/Link_PBL.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Paw_BL"
+    type="fixed">
+    <origin
+      xyz="0 0 -0.1828374519348"
+      rpy="1.5707963267949 0 0" />
+    <parent
+      link="Link_BL_LP" />
+    <child
+      link="Link_PBL" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+<!-- /////////////////////////////////////////////////////////////////////////////-->
+  <!--link
+    name="link0">
+    <inertial>
+      <origin
+        xyz="4.65843 0.087182 -0.00055258"
+        rpy="0 0 0" />
+      <mass
+        value="1657.25" />
+      <inertia
+        ixx="159.06"
+        ixy="-1.6716"
+        ixz="-8.1085E-14"
+        iyy="1095.6"
+        iyz="-2.8278E-14"
+        izz="942.57" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="5 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/base_pru_ang/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="5 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/base_pru_ang/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint0"
+    type="floating">
+    <origin
+      xyz="0 0.00055258 0.21"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="link0" />
+    <limit
+      lower="-0.001"
+      upper="0.001"
+      effort="10"
+      velocity="10" />
+  </joint>
+
+  <link
+    name="Link1">
+    <inertial>
+      <origin
+        xyz="4.955 0.0022736 2.3691E-14"
+        rpy="0 0 0" />
+      <mass
+        value="1.0403" />
+      <inertia
+        ixx="0.24143"
+        ixy="-2.4365E-17"
+        ixz="7.6771E-16"
+        iyy="0.2414"
+        iyz="-1.1689E-15"
+        izz="0.00021432" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="5 0.00055258 0.21"
+        rpy="1.5708 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/base_pru_ang/Link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="5 0.00055258 0.21"
+        rpy="1.5708 0 0" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/base_pru_ang/Link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint1"
+    type="revolute">
+    <origin
+      xyz="5 0.00055258 0.21"
+      rpy="1.5708 0 0" />
+    <parent
+      link="link0" />
+    <child
+      link="Link1" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-0.4"
+      upper="0.4"
+      effort="5000"
+      velocity="10" />
+  </joint>
+  <link
+    name="Link2">
+    <inertial>
+      <origin
+        xyz="5 0 -3.5388E-16"
+        rpy="0 0 0" />
+      <mass
+        value="1.025" />
+      <inertia
+        ixx="8.439"
+        ixy="-1.2256E-15"
+        ixz="-4.6299E-15"
+        iyy="16.89"
+        iyz="-1.8487E-15"
+        izz="8.4539" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="4.955 0.0 0.26"
+        rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/base_pru_ang/Link2.STL" />
+      </geometry>
+      <material
+        name="base">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="4.955 0.0 0.26"
+        rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh
+          filename="package://lupoh_comp_conf2/meshes/base_pru_ang/Link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint2"
+    type="revolute">
+    <origin
+      xyz="4.955 0 0.26"
+      rpy="3.1416 1.5708 0" />
+    <parent
+      link="Link1" />
+    <child
+      link="Link2" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-0.4"
+      upper="0.4"
+      effort="5000"
+      velocity="10" />
+  </joint-->
+
+
+  
+
+
+<!-- colors /////////////////////////////////////////////////////////////////////////////-->
+
+  
+  <gazebo reference="base_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  
+  <gazebo reference="Link1_FR_H">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  
+  <gazebo reference="Link2_FR_F">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+  
+  <gazebo reference="Link_FR_LF">
+    <material>Gazebo/Green</material>
+  </gazebo>
+  
+  <gazebo reference="Link3_FR_T">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  
+  <gazebo reference="Link_FR_LP">
+    <material>Gazebo/GreyGlow</material>
+  </gazebo>
+  
+  <gazebo reference="Link_PFR">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <!-- /////////////////////////////////////////////////////////////////////////////-->
+
+  <gazebo reference="Link7_BR_H">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  
+  <gazebo reference="Link8_BR_F">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+  
+  <gazebo reference="Link_BR_LF">
+    <material>Gazebo/Green</material>
+  </gazebo>
+  
+  <gazebo reference="Link9_BR_T">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  
+  <gazebo reference="Link_BR_LP">
+    <material>Gazebo/GreyGlow</material>
+  </gazebo>
+  
+  <gazebo reference="Link_PBR">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+    <!-- /////////////////////////////////////////////////////////////////////////////-->
+
+  <gazebo reference="Link4_FL_H">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  
+  <gazebo reference="Link5_FL_F">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+  
+  <gazebo reference="Link_FL_LF">
+    <material>Gazebo/Green</material>
+  </gazebo>
+  
+  <gazebo reference="Link6_FL_T">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  
+  <gazebo reference="Link_FL_LP">
+    <material>Gazebo/GreyGlow</material>
+  </gazebo>
+  
+  <gazebo reference="Link_PFL">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <!-- /////////////////////////////////////////////////////////////////////////////-->
+
+  <gazebo reference="Link10_BL_H">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  
+  <gazebo reference="Link11_BL_F">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+  
+  <gazebo reference="Link_BL_LF">
+    <material>Gazebo/Green</material>
+  </gazebo>
+  
+  <gazebo reference="Link12_BL_T">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  
+  <gazebo reference="Link_BL_LP">
+    <material>Gazebo/GreyGlow</material>
+  </gazebo>
+  
+  <gazebo reference="Link_PBL">
+    <material>Gazebo/Red</material>
+  </gazebo>
+<!-- colors /////////////////////////////////////////////////////////////////////////////-->
+<!-- colors /////////////////////////////////////////////////////////////////////////////-->
+
+
+
+<!-- colors /////////////////////////////////////////////////////////////////////////////-->
+  <gazebo>
+    <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+      <robotNamespace>lupoh_controller</robotNamespace>
+    </plugin>
+  </gazebo >
+  
+  <!--gazebo>
+    <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+    </plugin>
+  </gazebo-->
+  
+
+  <!-- Joint state publisher plugin -->
+  <!--gazebo>
+    <plugin name="joint_state_publisher" filename="libgazebo_ros_joint_state_publisher.so">
+        <robotNamespace>lupoh_robot</robotNamespace>
+        <jointName>FR_H, FR_F, FR_T, FL_H, FL_F,
+                   FL_T, BR_H, BR_F, BR_T, BL_H,
+                   BL_F, BL_T</jointName>
+        <updateRate>100</updateRate>
+    </plugin>
+  </gazebo-->
+
+  <!--transmission name="tran101">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="joint1">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor102">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission-->
+
+
+  
+  <!-- Transmission -->
+  <transmission name="tran1">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="FR_H">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor1">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>5</mechanicalReduction>
+    </actuator>
+  </transmission>
+
+  <!--transmission name="tran102">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="joint2">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor102">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission-->
+
+  
+  <!-- Transmission -->
+  <transmission name="tran2">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="FR_F">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor2">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>5</mechanicalReduction>
+    </actuator>
+  </transmission>
+  
+  <!-- Transmission -->
+  <transmission name="tran3">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="FR_T">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor3">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>5</mechanicalReduction>
+    </actuator>
+  </transmission>
+  
+  <!-- Transmission -->
+  <!--transmission name="tranl1">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="FR_LF">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motorl1">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>100</mechanicalReduction>
+    </actuator>
+  </transmission-->
+  
+  <!-- Transmission -->
+  <!--transmission name="tranl2">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="FR_LP">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motorl2">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>100</mechanicalReduction>
+    </actuator>
+  </transmission-->
+  
+  <!-- Transmission -->
+  <transmission name="tran4">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="FL_H">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor4">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>5</mechanicalReduction>
+    </actuator>
+  </transmission>
+  
+  <!-- Transmission -->
+  <transmission name="tran5">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="FL_F">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor5">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>5</mechanicalReduction>
+    </actuator>
+  </transmission>
+  
+  <!-- Transmission -->
+  <transmission name="tran6">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="FL_T">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor6">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>5</mechanicalReduction>
+    </actuator>
+  </transmission>
+  
+  <!-- Transmission -->
+  <transmission name="tran7">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="BR_H">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor7">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>5</mechanicalReduction>
+    </actuator>
+  </transmission>
+  
+  <!-- Transmission -->
+  <transmission name="tran8">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="BR_F">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor8">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>5</mechanicalReduction>
+    </actuator>
+  </transmission>
+  
+  <!-- Transmission -->
+  <transmission name="tran9">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="BR_T">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor9">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>5</mechanicalReduction>
+    </actuator>
+  </transmission>
+
+  <!-- Transmission -->
+  <transmission name="tran10">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="BL_H">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor10">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>5</mechanicalReduction>
+    </actuator>
+  </transmission>
+  
+  <!-- Transmission -->
+  <transmission name="tra11">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="BL_F">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motoR11">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>5</mechanicalReduction>
+    </actuator>
+  </transmission>
+  
+  <!-- Transmission -->
+  <transmission name="tran12">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="BL_T">
+      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor12">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>5</mechanicalReduction>
+    </actuator>
+  </transmission>
+
+  <!-- friction -->
+  <gazebo reference="Link_PFR">
+    <mu1>100</mu1>
+    <mu2>100</mu2>
+    <mu3>100</mu3>
+    <minDepth>0.003</minDepth>
+    <kp  value="10000.0"/>
+    <kd  value="2.0"/>
+  </gazebo>
+
+
+  <gazebo reference="Link_PFL">
+    <mu1>100</mu1>
+    <mu2>100</mu2>
+    <mu3>100</mu3>
+    <minDepth>0.000</minDepth>
+    <kp  value="10000.0"/>
+    <kd  value="2.0"/>
+  </gazebo>
+
+
+  <gazebo reference="Link_PBR">
+    <mu1>100</mu1>
+    <mu2>100</mu2>
+    <mu3>100</mu3>
+    <minDepth>0.003</minDepth>
+    <kp  value="10000.0"/>
+    <kd  value="2.0"/>
+  </gazebo>
+
+
+  <gazebo reference="Link_PBL">
+    <mu1>100</mu1>
+    <mu2>100</mu2>
+    <mu3>100</mu3>
+    <minDepth>0.003</minDepth>
+    <kp  value="10000.0"/>
+    <kd  value="2.0"/>
+  </gazebo>
+
+  <gazebo reference="Link_FR_LP">
+    <mu1>100</mu1>
+    <mu2>100</mu2>
+    <mu3>100</mu3>
+    <minDepth>0.003</minDepth>
+    <kp  value="10000.0"/>
+    <kd  value="2.0"/>
+  </gazebo>
+
+  <gazebo reference="Link_FL_LP">
+    <mu1>100</mu1>
+    <mu2>100</mu2>
+    <mu3>100</mu3>
+    <minDepth>0.000</minDepth>
+    <kp  value="10000.0"/>
+    <kd  value="2.0"/>
+  </gazebo>
+
+  <gazebo reference="Link_BR_LP">
+    <mu1>100</mu1>
+    <mu2>100</mu2>
+    <mu3>100</mu3>
+    <minDepth>0.003</minDepth>
+    <kp  value="10000.0"/>
+    <kd  value="2.0"/>
+  </gazebo>
+
+  <gazebo reference="Link_BL_LP">
+    <mu1>100</mu1>
+    <mu2>100</mu2>
+    <mu3>100</mu3>
+    <minDepth>0.003</minDepth>
+    <kp  value="10000.0"/>
+    <kd  value="2.0"/>
+  </gazebo>
+  
+  
+
+
+
+  <!-- IMU sensor -->
+  <gazebo reference="base_link">
+    <gravity>true</gravity>
+    <sensor name="imu_sensor" type="imu">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <visualize>true</visualize>
+      <topic>__default_topic__</topic>
+      <plugin filename="libgazebo_ros_imu_sensor.so" name="imu_plugin">
+        <topicName>lupoh_imu/base_link_orientation</topicName>
+        <bodyName>imu_link</bodyName>
+        <updateRateHZ>15.0</updateRateHZ>
+        <gaussianNoise>0.0</gaussianNoise>
+        <xyzOffset>0 0 0</xyzOffset>
+        <rpyOffset>0 0 0</rpyOffset>
+        <frameName>base_link</frameName>
+        <initialOrientationAsReference>false</initialOrientationAsReference>
+      </plugin>
+      <pose>0 0 0 0 0 0</pose>
+    </sensor>
+  </gazebo>
+</robot>
+
+
+
