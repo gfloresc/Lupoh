@@ -1975,13 +1975,51 @@
   </transmission>
 
   <!-- friction -->
-  <gazebo reference="Link_PFR">
+
+    <gazebo reference="Link_PFR">
+    <mu1>3.0</mu1>
+    <mu2>3.0</mu2>
+    <minDepth>0.0002</minDepth>
+    <kp  value="1000000.0"/>
+    <kd  value="100.0"/>
+  </gazebo>
+
+
+  <gazebo reference="Link_PFL">
+    <mu1>3.0</mu1>
+    <mu2>3.0</mu2>
+    <minDepth>0.0002</minDepth>
+    <kp  value="1000000.0"/>
+    <kd  value="100.0"/>
+  </gazebo>
+
+
+  <gazebo reference="Link_PBR">
+    <mu1>3.0</mu1>
+    <mu2>3.0</mu2>
+    <minDepth>0.0002</minDepth>
+    <kp  value="1000000.0"/>
+    <kd  value="100.0"/>
+  </gazebo>
+
+
+  <gazebo reference="Link_PBL">
+    <mu1>3.0</mu1>
+    <mu2>3.0</mu2>
+    <minDepth>0.0002</minDepth>
+    <kp  value="1000000.0"/>
+    <kd  value="100.0"/>
+  </gazebo>
+
+
+
+  <!--gazebo reference="Link_PFR">
     <mu1>100</mu1>
     <mu2>100</mu2>
     <mu3>100</mu3>
-    <minDepth>0.003</minDepth>
-    <kp  value="10000.0"/>
-    <kd  value="2.0"/>
+    <minDepth>0.001</minDepth>
+    <kp  value="10000"/>
+    <kd  value="0.1"/>
   </gazebo>
 
 
@@ -1989,9 +2027,9 @@
     <mu1>100</mu1>
     <mu2>100</mu2>
     <mu3>100</mu3>
-    <minDepth>0.003</minDepth>
-    <kp  value="10000.0"/>
-    <kd  value="2.0"/>
+    <minDepth>0.001</minDepth>
+    <kp  value="10000"/>
+    <kd  value="0.1"/>
   </gazebo>
 
 
@@ -1999,9 +2037,9 @@
     <mu1>100</mu1>
     <mu2>100</mu2>
     <mu3>100</mu3>
-    <minDepth>0.003</minDepth>
-    <kp  value="10000.0"/>
-    <kd  value="2.0"/>
+    <minDepth>0.001</minDepth>
+    <kp  value="10000"/>
+    <kd  value="0.1"/>
   </gazebo>
 
 
@@ -2009,18 +2047,18 @@
     <mu1>100</mu1>
     <mu2>100</mu2>
     <mu3>100</mu3>
-    <minDepth>0.003</minDepth>
-    <kp  value="10000.0"/>
-    <kd  value="2.0"/>
+    <minDepth>0.001</minDepth>
+    <kp  value="10000"/>
+    <kd  value="0.1"/>
   </gazebo>
 
   <gazebo reference="Link_FR_LP">
     <mu1>100</mu1>
     <mu2>100</mu2>
     <mu3>100</mu3>
-    <minDepth>0.003</minDepth>
-    <kp  value="10000.0"/>
-    <kd  value="2.0"/>
+    <minDepth>0.001</minDepth>
+    <kp  value="10000"/>
+    <kd  value="0.1"/>
   </gazebo>
 
   <gazebo reference="Link_FL_LP">
@@ -2028,27 +2066,27 @@
     <mu2>100</mu2>
     <mu3>100</mu3>
     <minDepth>0.000</minDepth>
-    <kp  value="10000.0"/>
-    <kd  value="2.0"/>
+    <kp  value="10000"/>
+    <kd  value="0.1"/>
   </gazebo>
 
   <gazebo reference="Link_BR_LP">
     <mu1>100</mu1>
     <mu2>100</mu2>
     <mu3>100</mu3>
-    <minDepth>0.003</minDepth>
-    <kp  value="10000.0"/>
-    <kd  value="2.0"/>
+    <minDepth>0.001</minDepth>
+    <kp  value="10000"/>
+    <kd  value="0.1"/>
   </gazebo>
 
   <gazebo reference="Link_BL_LP">
     <mu1>100</mu1>
     <mu2>100</mu2>
     <mu3>100</mu3>
-    <minDepth>0.003</minDepth>
-    <kp  value="10000.0"/>
-    <kd  value="2.0"/>
-  </gazebo>
+    <minDepth>0.001</minDepth>
+    <kp  value="10000"/>
+    <kd  value="0.1"/>
+  </gazebo-->
   
   
 

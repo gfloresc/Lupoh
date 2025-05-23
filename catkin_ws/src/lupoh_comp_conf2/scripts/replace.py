@@ -18,12 +18,12 @@ c3 = str(RobLegBF)
 p4 = 'len_lbt'
 c4 = str(RobLegBT)
 
-urdf_or = open("/home/hugomoreno/Escritorio/Lupoh_ROS_minima3/catkin_ws/src/lupoh_comp_conf2/urdf/LupohCompConf2_(Base).urdf", "r").read()
+urdf_or = open("/home/hugomoreno/Lupoh/catkin_ws/src/lupoh_comp_conf2/urdf/LupohCompConf2_(Base).urdf", "r").read()
 urdf_ch = urdf_or.replace(p1, c1)
 urdf_ch = urdf_ch.replace(p2, c2)
 urdf_ch = urdf_ch.replace(p3, c3)
 urdf_ch = urdf_ch.replace(p4, c4)
 
-with open("/home/hugomoreno/Escritorio/Lupoh_ROS_minima3/catkin_ws/src/lupoh_comp_conf2/urdf/LupohCompConf2_(mod).urdf", "w") as archivo:
+with open("/home/hugomoreno/Lupoh/catkin_ws/src/lupoh_comp_conf2/urdf/LupohCompConf2_(mod).urdf", "w") as archivo:
     archivo.write(urdf_ch)
     archivo.close()

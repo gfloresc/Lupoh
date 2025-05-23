@@ -35,12 +35,12 @@
     <include>
       <uri>model://cyberzoo</uri>
       <pose>0 0 0.05 0 0 0</pose>
-      <mu1>100</mu1>
+      <!--mu1>100</mu1>
       <mu2>100</mu2>
       <mu3>100</mu3>
       <minDepth>0.009</minDepth>
       <kp  value="10000.0"/>
-      <kd  value="1.0"/>
+      <kd  value="1.0"/-->
     </include>
 
     <include>
