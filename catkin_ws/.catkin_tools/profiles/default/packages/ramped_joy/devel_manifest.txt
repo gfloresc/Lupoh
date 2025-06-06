@@ -1,0 +1,7 @@
+ramped_joy
+/home/hugomoreno/Lupoh/catkin_ws/devel/.private/ramped_joy/cmake.lock /home/hugomoreno/Lupoh/catkin_ws/devel/./cmake.lock
+/home/hugomoreno/Lupoh/catkin_ws/devel/.private/ramped_joy/share/ramped_joy/cmake/ramped_joyConfig.cmake /home/hugomoreno/Lupoh/catkin_ws/devel/share/ramped_joy/cmake/ramped_joyConfig.cmake
+/home/hugomoreno/Lupoh/catkin_ws/devel/.private/ramped_joy/share/ramped_joy/cmake/ramped_joyConfig-version.cmake /home/hugomoreno/Lupoh/catkin_ws/devel/share/ramped_joy/cmake/ramped_joyConfig-version.cmake
+/home/hugomoreno/Lupoh/catkin_ws/devel/.private/ramped_joy/lib/pkgconfig/ramped_joy.pc /home/hugomoreno/Lupoh/catkin_ws/devel/lib/pkgconfig/ramped_joy.pc
+/home/hugomoreno/Lupoh/catkin_ws/devel/.private/ramped_joy/lib/ramped_joy/ramped_joystick.py /home/hugomoreno/Lupoh/catkin_ws/devel/lib/ramped_joy/ramped_joystick.py
+/home/hugomoreno/Lupoh/catkin_ws/devel/.private/ramped_joy/lib/ramped_joy/cmake.lock /home/hugomoreno/Lupoh/catkin_ws/devel/lib/ramped_joy/cmake.lock

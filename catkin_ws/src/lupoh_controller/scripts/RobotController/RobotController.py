@@ -1,5 +1,4 @@
 #!/usr/bin/evn python3
-#Author: lnotspotl
 
 import numpy as np
 import tf
@@ -7,11 +6,10 @@ import tf
 from . StateCommand import State, Command, BehaviorState
 from . RestController import RestController
 from . TrotGaitController import TrotGaitController
-from . CrawlGaitController import CrawlGaitController
-from . StandController import StandController
+
 
 class Robot(object):
-    def __init__(self, body, legs, defpos, trot_time_par, imu):
+    def __init__(self, body, legs, defpos, trot_time_par, imu, conflegs):
         self.body = body
         self.legs = legs
         
@@ -20,6 +18,7 @@ class Robot(object):
         self.x_shift_front  = defpos[1]
         self.x_shift_back   = defpos[2]
         self.default_height = defpos[0] #altura incial
+        self.conflegs = conflegs
         #self.x_shift_front = 0.015#0.02
         #self.x_shift_back = -0.015#-0.1
         #self.default_height = 0.27 #altura incial
@@ -28,10 +27,10 @@ class Robot(object):
             stance_time = trot_time_par[0], swing_time = trot_time_par[1], time_step = trot_time_par[2],
             use_imu = imu)
 
-        self.crawlGaitController = CrawlGaitController(self.default_stance,
-            stance_time = 0.8, swing_time = 0.2, time_step = 0.02)
+        #self.crawlGaitController = CrawlGaitController(self.default_stance,
+        #    stance_time = 0.8, swing_time = 0.2, time_step = 0.02)
             
-        self.standController = StandController(self.default_stance)
+        #self.standController = StandController(self.default_stance)
 
         self.restController = RestController(self.default_stance)
 
@@ -50,50 +49,44 @@ class Robot(object):
                 self.state.ticks = 0
             self.command.trot_event = False
 
-        elif self.command.crawl_event:
-            if self.state.behavior_state == BehaviorState.REST:
-                self.state.behavior_state = BehaviorState.CRAWL
-                self.currentController = self.crawlGaitController
-                self.currentController.first_cycle = True
-                self.state.ticks = 0
-            self.command.crawl_event = False
-
-        elif self.command.stand_event:
-            if self.state.behavior_state == BehaviorState.REST:
-                self.state.behavior_state = BehaviorState.STAND
-                self.currentController = self.standController
-            self.command.stand_event = False
+        #elif self.command.trot_global_event: # trot marcha con respecto al frame global
+            
+        elif self.command.ch_conf_event:
+            self.command.ch_conf_event = False
+            self.command.conflegs = self.conflegs
 
         elif self.command.rest_event:
             self.state.behavior_state = BehaviorState.REST
             self.currentController = self.restController
             self.currentController.pid_controller.reset()
             self.command.rest_event = False
+            
+            
+        #print(self.currentController)
 
     def joystick_command(self,msg):
         if msg.buttons[0]: # rest
             self.command.trot_event = False
-            self.command.crawl_event = False
-            self.command.stand_event = False
             self.command.rest_event = True
             
-        elif msg.buttons[1]: # trot
+        elif msg.buttons[1]: # trot marcha con respecto al frame local
             self.command.trot_event = True
-            self.command.crawl_event = False
-            self.command.stand_event = False
             self.command.rest_event = False
 
-        elif msg.buttons[2]: # crawl
-            self.command.trot_event = False
-            self.command.crawl_event = True
-            self.command.stand_event = False
-            self.command.rest_event = False
+        #elif msg.buttons[2]: # trot marcha con respecto al frame global
+
        
-        elif msg.buttons[3]: # stand
-            self.command.trot_event = False
-            self.command.crawl_event = False
-            self.command.stand_event = True
-            self.command.rest_event = False
+        elif msg.buttons[3]: # cambiar configuracion piernas
+            if self.conflegs == "<<":
+                self.conflegs = "<>"
+            elif  self.conflegs == "<>":
+                self.conflegs = ">>"
+            elif  self.conflegs == ">>":
+                self.conflegs = "><"
+            elif  self.conflegs == "><":
+                self.conflegs = "<<"
+            self.command.ch_conf_event = True
+
       
         self.currentController.updateStateCommand(msg, self.state, self.command)
 

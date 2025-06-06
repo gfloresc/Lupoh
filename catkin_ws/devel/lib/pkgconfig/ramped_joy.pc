@@ -1,0 +1,1 @@
+/home/hugomoreno/Lupoh/catkin_ws/devel/.private/ramped_joy/lib/pkgconfig/ramped_joy.pc

@@ -1,6 +1,5 @@
 #!/usr/bin/env python
-#Author: lnotspotl
-#customized by HugoMoreno for Lupoh_Robot
+
 
 import rospy
 from math import fabs

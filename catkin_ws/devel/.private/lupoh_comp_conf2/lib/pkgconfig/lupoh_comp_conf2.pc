@@ -1,0 +1,8 @@
+prefix=/home/hugomoreno/Lupoh/catkin_ws/devel/.private/lupoh_comp_conf2
+
+Name: lupoh_comp_conf2
+Description: Description of lupoh_comp_conf2
+Version: 1.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 

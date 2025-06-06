@@ -1,59 +1,73 @@
 
 <launch>
-  
 
-  <!-- Launch Joystick nodes -->
-  <!-- Joystick node -->
+  <!-- ============================= -->
+  <!--        JOYSTICK NODES        -->
+  <!-- ============================= -->
+
+  <!-- Basic joystick node -->
   <node pkg="joy" type="joy_node" name="JOYSTICK">
-      <param name="joy_node/dev" value="/dev/input/js0"/>
+    <param name="joy_node/dev" value="/dev/input/js0" />
   </node>
 
-  <!-- Ramped Joystick node -->
-  <node pkg="ramped_joy" type="ramped_joystick.py" 
-      name="RAMPED_JOYSTICK" output="screen" launch-prefix="gnome-terminal --tab -t 'Joystick' --command"/>
+  <!-- Ramped joystick node -->
+  <node pkg="ramped_joy" type="ramped_joystick.py"
+        name="RAMPED_JOYSTICK"
+        output="screen"
+        launch-prefix="gnome-terminal --tab -t 'Joystick' --command" />
 
-  <!-- ////////////////////////////////////////////// -->
-  <!-- Launch Robot controller nodes -->
-  <!-- Robot Parameters //////////////////////////////-->
-  <!-- Robot Dimensions  -->
-  <param name="RobBodLen" type="double" value="0.350" /> <!-- largo -->
-  <param name="RobBodWid" type="double" value="0.190" /> <!-- ancho -->
-  <param name="RobLegFS" type="double" value="0.078" />  <!-- hombro -->
-  <param name="RobLegFF" type="double" value="0.177" />  <!-- tibia -->
-  <param name="RobLegFT" type="double" value="0.175" />  <!-- femur -->
+  <!-- ============================= -->
+  <!--     ROBOT PARAMETERS         -->
+  <!-- ============================= -->
 
-  <param name="RobLegBS" type="double" value="0.078" />  <!-- hombro -->
-  <param name="RobLegBF" type="double" value="0.177" />  <!-- tibia -->
-  <param name="RobLegBT" type="double" value="0.175" />  <!-- femur -->
+  <!-- Dimensions -->
+  <param name="RobBodLen" type="double" value="0.350" /> <!-- Largo -->
+  <param name="RobBodWid" type="double" value="0.190" /> <!-- Ancho -->
 
-  <!-- Robot initial height and deplacement x  -->
+  <!-- Front legs -->
+  <param name="RobLegFS" type="double" value="0.078" /> <!-- Hombro -->
+  <param name="RobLegFF" type="double" value="0.177" /> <!-- Tibia -->
+  <param name="RobLegFT" type="double" value="0.175" /> <!-- Fémur -->
+
+  <!-- Back legs -->
+  <param name="RobLegBS" type="double" value="0.078" />
+  <param name="RobLegBF" type="double" value="0.177" />
+  <param name="RobLegBT" type="double" value="0.175" />
+
+  <!-- Robot initial height and deplacement x -->
   <param name="default_height" type="double" value="0.27" />
   <param name="dfx" type="double" value="0.015" />
   <param name="dbx" type="double" value="-0.015" />
-  <!-- Robot use IMU  -->
+
+  <!-- Robot use IMU -->
   <param name="USE_IMU" type="bool" value="True" />
   <param name="USE_REAL_IMU" type="bool" value="True" />
 
-  <!-- trotGait time Parameters -->
+  <!-- Gait parameters -->
   <param name="stance_time" type="double" value="0.8" />
   <param name="swing_time" type="double" value="0.2" />
   <param name="time_step" type="double" value="0.02" />
 
-  
+  <!-- ============================= -->
+  <!--       ROBOT CONTROL NODES    -->
+  <!-- ============================= -->
 
-  <!-- Robot controller -->
+  <!-- Main controller -->
   <node pkg="lupoh_controller" type="robot_controller_gazebo.py"
-      name="ROBOT_CONTROLLER" output="screen" launch-prefix="gnome-terminal --tab -t 'Controller' --command"/>
+        name="ROBOT_CONTROLLER"
+        output="screen"
+        launch-prefix="gnome-terminal --tab -t 'Controller' --command" />
 
-  <!-- Mod Robot urdf -->
+  <!-- URDF modification node -->
   <node pkg="lupoh_comp_conf2" type="replace.py"
-      name="replace" output="screen" launch-prefix="gnome-terminal --tab -t 'CUrdf' --command"/>
-  
-  <!-- ////////////////////////////////////////////// -->
-  <node pkg="lupoh_comp_conf2" type="timed_roslaunch.sh" 
-    args="2 lupoh_comp_conf2 Lupoh.launch" 
-    name="timed_roslaunch" output="screen">
-  </node>
+        name="replace"
+        output="screen"
+        launch-prefix="gnome-terminal --tab -t 'CUrdf' --command" />
 
-  
+  <!-- Timed launch for other modules -->
+  <node pkg="lupoh_comp_conf2" type="timed_roslaunch.sh"
+        args="2 lupoh_comp_conf2 Lupoh.launch"
+        name="timed_roslaunch"
+        output="screen" />
+
 </launch>

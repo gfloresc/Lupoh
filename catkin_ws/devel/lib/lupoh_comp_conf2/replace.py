@@ -1,0 +1,1 @@
+/home/hugomoreno/Lupoh/catkin_ws/devel/.private/lupoh_comp_conf2/lib/lupoh_comp_conf2/replace.py

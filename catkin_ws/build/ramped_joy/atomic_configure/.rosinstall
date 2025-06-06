@@ -1,0 +1,2 @@
+- setup-file:
+    local-name: /home/hugomoreno/Lupoh/catkin_ws/devel/.private/ramped_joy/setup.sh

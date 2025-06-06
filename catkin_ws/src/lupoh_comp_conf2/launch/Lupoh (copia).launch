@@ -1,0 +1,44 @@
+<launch>
+
+  <!-- Empty World -->
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+      <!-- arg name="world_name" value="$(find lupoh_comp_conf2)/launch/worlds/cyberzoo2019_orange_poles.world"/-->
+      <!-- arg name="world_name" value="$(find lupoh_comp_conf2)/launch/worlds/office_cpr_construction.world"/-->
+      <!--arg name="world_name" value="$(find lupoh_comp_conf2)/launch/worlds/office_cpr_construction.world"/-->
+      <arg name="world_name" value="$(find lupoh_comp_conf2)/launch/world/normal.world"/>
+      <arg name="use_sim_time" value="true"/>
+    </include>
+
+  <node
+    name="tf_footprint_base"
+    pkg="tf"
+    type="static_transform_publisher"
+    args="0 0 0 0 0 0 base_link base_footprint 40" />
+    
+    
+  <!-- Robot model -->
+  <param name="robot_description" command="$(find xacro)/xacro --inorder '$(find lupoh_comp_conf2)/urdf/LupohCompConf2_(mod).urdf'" />
+  <arg name="x" default="0" />
+  <arg name="y" default="0" />
+  <arg name="z" default="0" />
+  
+  
+  <!-- Spawn the robot model -->
+  <!--arg name="node_start_delay" default="0.1" /-->
+  <node name="robot_model" pkg="gazebo_ros" type="spawn_model" output="screen"
+        args="-urdf -param robot_description -model  LupohCompConf2 -x $(arg x) -y $(arg y) -z $(arg z)"/> <!-- launch-prefix="bash -c 'sleep $(arg node_start_delay); $0 $@' " -->
+
+  <!-- Load controllers -->
+  <rosparam command="load" file="$(find lupoh_comp_conf2)/config/lupoh_controllers.yaml" />
+
+  <node name="controller_spawner" pkg="controller_manager" type="spawner"
+        respawn="false" output="screen" ns="lupoh_controller"
+        args="FR_H FR_F FR_T FL_H FL_F FL_T BR_H BR_F BR_T BL_H BL_F BL_T"/>   
+
+  <node
+    name="fake_joint_calibration"
+    pkg="rostopic"
+    type="rostopic"
+    args="pub /calibrated std_msgs/Bool true" />
+
+</launch>

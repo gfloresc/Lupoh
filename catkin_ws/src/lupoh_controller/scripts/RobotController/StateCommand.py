@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#Author: lnotspotl
+
 
 import numpy as np
 from enum import Enum
@@ -7,8 +7,8 @@ from enum import Enum
 class BehaviorState(Enum):
     REST = 0
     TROT = 1
-    CRAWL = 2
-    STAND = 3
+    TROT_GLOBAL = 2
+    CH_CONF = 3
 
 class State(object):
     def __init__(self,default_height):
@@ -29,6 +29,7 @@ class State(object):
         
         self.ticks = 0
         self.behavior_state = BehaviorState.REST
+        self.last_joint_angles = np.array([0,0,0,0,0,0,0,0,0,0,0,0])
 
 class Command(object):
     def __init__(self,default_height):
@@ -37,6 +38,6 @@ class Command(object):
         self.robot_height = -default_height
 
         self.trot_event = False
-        self.crawl_event = False
         self.rest_event = False
-        self.stand_event = False
+        self.conflegs = "<<"
+        self.ch_conf_event = False

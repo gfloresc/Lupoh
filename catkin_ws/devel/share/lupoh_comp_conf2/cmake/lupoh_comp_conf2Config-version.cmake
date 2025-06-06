@@ -1,0 +1,1 @@
+/home/hugomoreno/Lupoh/catkin_ws/devel/.private/lupoh_comp_conf2/share/lupoh_comp_conf2/cmake/lupoh_comp_conf2Config-version.cmake

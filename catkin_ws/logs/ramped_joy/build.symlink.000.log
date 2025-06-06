@@ -1,0 +1,5 @@
+Symlinking /home/hugomoreno/Lupoh/catkin_ws/devel/share/ramped_joy/cmake/ramped_joyConfig.cmake
+Symlinking /home/hugomoreno/Lupoh/catkin_ws/devel/share/ramped_joy/cmake/ramped_joyConfig-version.cmake
+Symlinking /home/hugomoreno/Lupoh/catkin_ws/devel/lib/pkgconfig/ramped_joy.pc
+Symlinking /home/hugomoreno/Lupoh/catkin_ws/devel/lib/ramped_joy/ramped_joystick.py
+Symlinking /home/hugomoreno/Lupoh/catkin_ws/devel/lib/ramped_joy/cmake.lock
