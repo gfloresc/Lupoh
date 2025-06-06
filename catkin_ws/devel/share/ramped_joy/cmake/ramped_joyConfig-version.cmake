@@ -1,1 +1,0 @@
-/home/hugomoreno/Lupoh/catkin_ws/devel/.private/ramped_joy/share/ramped_joy/cmake/ramped_joyConfig-version.cmake

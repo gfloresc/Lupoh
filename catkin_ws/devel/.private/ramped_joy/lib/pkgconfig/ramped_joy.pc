@@ -1,8 +1,0 @@
-prefix=/home/hugomoreno/Lupoh/catkin_ws/devel/.private/ramped_joy
-
-Name: ramped_joy
-Description: Description of ramped_joy
-Version: 0.0.0
-Cflags: 
-Libs: -L${prefix}/lib 
-Requires: joy rospy sensor_msgs
