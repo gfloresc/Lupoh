@@ -6,10 +6,9 @@ from geometry_msgs.msg import Pose2D
 from std_msgs.msg import Float64
 import numpy as np
 
-
+from RoboticsUtilities.ch_leg_orientation import apply_soft_trajectory
 from RobotController import RobotController
 from InverseKinematics import robot_IK
-
 import time
 
 # === Tic/Toc para medicion de tiempo =======================================
@@ -92,7 +91,7 @@ if USE_REAL_IMU:
 RATE = 180
 rate = rospy.Rate(RATE)
 measure_time = False
-
+max_step = 0.5 #paso angular maximo
 while not rospy.is_shutdown():
     try:
         
@@ -107,13 +106,17 @@ while not rospy.is_shutdown():
         # Calcular cinematica inversa
         #tic()
         joint_angles = inverseKinematics.inverse_kinematics(leg_positions, dx, dy, dz, roll, pitch, yaw, conflegs)
-        # === evitar movimientos bruscos  ===================================
+
         last_joint_angles = lupoh_robot.state.last_joint_angles
-        diff = joint_angles - last_joint_angles
-        step = np.clip(diff, -0.1, 0.1)
-        joint_angles = last_joint_angles + step
-        lupoh_robot.state.last_joint_angles = joint_angles
+        # === evitar movimientos bruscos  ===================================
+        #if np.any(np.abs(np.array(last_joint_angles) - np.array(joint_angles)) > max_step):
+        #    print(np.abs(np.array(last_joint_angles) - np.array(joint_angles)))
+        #    print('entro1')
+        joint_angles = apply_soft_trajectory(last_joint_angles, joint_angles, lupoh_robot)
+        #joint_angles = apply_predefined_trajectory(last_joint_angles, joint_angles)
         # ===================================================================
+        lupoh_robot.state.last_joint_angles = joint_angles
+
         #toc()
          
         # Publicar angulos articulares

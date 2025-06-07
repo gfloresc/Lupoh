@@ -2,6 +2,7 @@
 
 import numpy as np
 import tf
+import time
 
 from . StateCommand import State, Command, BehaviorState
 from . RestController import RestController
@@ -52,7 +53,7 @@ class Robot(object):
         #elif self.command.trot_global_event: # trot marcha con respecto al frame global
             
         elif self.command.ch_conf_event:
-            self.command.ch_conf_event = False
+            #self.command.ch_conf_event = False
             self.command.conflegs = self.conflegs
 
         elif self.command.rest_event:
@@ -77,15 +78,17 @@ class Robot(object):
 
        
         elif msg.buttons[3]: # cambiar configuracion piernas
-            if self.conflegs == "<<":
-                self.conflegs = "<>"
-            elif  self.conflegs == "<>":
-                self.conflegs = ">>"
-            elif  self.conflegs == ">>":
-                self.conflegs = "><"
-            elif  self.conflegs == "><":
-                self.conflegs = "<<"
-            self.command.ch_conf_event = True
+            if self.command.ch_conf_event == False:
+                if self.conflegs == "<<":
+                    self.conflegs = "<>"
+                elif  self.conflegs == "<>":
+                    self.conflegs = ">>"
+                elif  self.conflegs == ">>":
+                    self.conflegs = "><"
+                elif  self.conflegs == "><":
+                    self.conflegs = "<<"
+                #time.sleep (0.05)
+                self.command.ch_conf_event = True
 
       
         self.currentController.updateStateCommand(msg, self.state, self.command)
