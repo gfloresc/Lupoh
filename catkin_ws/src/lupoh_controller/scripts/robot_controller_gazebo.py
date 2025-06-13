@@ -3,6 +3,7 @@
 import rospy
 from sensor_msgs.msg import Joy, Imu
 from geometry_msgs.msg import Pose2D
+from nav_msgs.msg import Odometry
 from std_msgs.msg import Float64
 import numpy as np
 
@@ -79,6 +80,7 @@ publishers = [rospy.Publisher(topic, Float64, queue_size=1) for topic in command
 # === Subscriptores ========================================================
 
 rospy.Subscriber("lupoh_joy/joy_ramped", Joy, lupoh_robot.joystick_command)
+rospy.Subscriber("lupoh_pose", Odometry, lupoh_robot.lupoh_global_pose)
 
 if USE_IMU:
     rospy.Subscriber("lupoh_imu/base_link_orientation", Imu, lupoh_robot.imu_orientation)
@@ -94,7 +96,6 @@ measure_time = False
 max_step = 0.5 #paso angular maximo
 while not rospy.is_shutdown():
     try:
-        
         leg_positions = lupoh_robot.run()
         lupoh_robot.change_controller()
 
@@ -109,11 +110,7 @@ while not rospy.is_shutdown():
 
         last_joint_angles = lupoh_robot.state.last_joint_angles
         # === evitar movimientos bruscos  ===================================
-        #if np.any(np.abs(np.array(last_joint_angles) - np.array(joint_angles)) > max_step):
-        #    print(np.abs(np.array(last_joint_angles) - np.array(joint_angles)))
-        #    print('entro1')
         joint_angles = apply_soft_trajectory(last_joint_angles, joint_angles, lupoh_robot)
-        #joint_angles = apply_predefined_trajectory(last_joint_angles, joint_angles)
         # ===================================================================
         lupoh_robot.state.last_joint_angles = joint_angles
 
@@ -124,12 +121,14 @@ while not rospy.is_shutdown():
             publishers[i].publish(angle)
 
         # Mostrar tiempo de ejecucion 
+        '''
         if measure_time:
             toc()
             measure_time = False
         else:
             tic()
             measure_time = True
+        '''
 
     except Exception as e:
         rospy.logwarn(f"Excepcion en bucle principal: {e}")

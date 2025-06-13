@@ -7,6 +7,8 @@ import time
 from . StateCommand import State, Command, BehaviorState
 from . RestController import RestController
 from . TrotGaitController import TrotGaitController
+from . GlobalTrotGaitController import GlobalTrotGaitController
+#from . GlobalPoseYawController import GlobalPoseYawController
 
 
 class Robot(object):
@@ -28,10 +30,10 @@ class Robot(object):
             stance_time = trot_time_par[0], swing_time = trot_time_par[1], time_step = trot_time_par[2],
             use_imu = imu)
 
-        #self.crawlGaitController = CrawlGaitController(self.default_stance,
-        #    stance_time = 0.8, swing_time = 0.2, time_step = 0.02)
-            
-        #self.standController = StandController(self.default_stance)
+        self.GlobaltrotGaitController = GlobalTrotGaitController(self.default_stance,
+            stance_time = trot_time_par[0], swing_time = trot_time_par[1], time_step = trot_time_par[2],
+            use_imu = imu)
+
 
         self.restController = RestController(self.default_stance)
 
@@ -49,8 +51,6 @@ class Robot(object):
                 self.currentController.pid_controller.reset()
                 self.state.ticks = 0
             self.command.trot_event = False
-
-        #elif self.command.trot_global_event: # trot marcha con respecto al frame global
             
         elif self.command.ch_conf_event:
             #self.command.ch_conf_event = False
@@ -61,6 +61,18 @@ class Robot(object):
             self.currentController = self.restController
             self.currentController.pid_controller.reset()
             self.command.rest_event = False
+
+        elif self.command.global_trot_event:
+            if self.state.behavior_state == BehaviorState.REST:
+                self.state.behavior_state = BehaviorState.TROT_GLOBAL
+                self.currentController = self.GlobaltrotGaitController
+                self.currentController.pid_controller.reset()
+                self.currentController.pid_controller_xy_yaw.reset()
+                self.state.ticks = 0
+                #////////////////////////////////////////////////////////
+                self.command.yaw = self.state.body_global_orientation_yaw
+                #////////////////////////////////////////////////////////
+            self.command.global_trot_event = False
             
             
         #print(self.currentController)
@@ -74,7 +86,9 @@ class Robot(object):
             self.command.trot_event = True
             self.command.rest_event = False
 
-        #elif msg.buttons[2]: # trot marcha con respecto al frame global
+        elif msg.buttons[2]: # trot marcha con respecto al frame global
+            self.command.global_trot_event = True
+            self.command.rest_event = False
 
        
         elif msg.buttons[3]: # cambiar configuracion piernas
@@ -104,6 +118,16 @@ class Robot(object):
         pitch= msg.y
         self.state.real_imu_roll  = roll
         self.state.real_imu_pitch = pitch
+
+    def lupoh_global_pose(self,msg):
+        global_position=msg.pose.pose.position
+        global_orientation=msg.pose.pose.orientation
+        self.state.body_global_position_x = global_position.x
+        self.state.body_global_position_y = global_position.y
+        self.state.body_global_position_z = global_position.z
+        self.state.body_global_orientation_yaw = global_orientation.z
+        #print("lupo_pose", global_position.x, global_position.y, global_orientation.z)
+
 
     def run(self):
         return self.currentController.run(self.state, self.command)

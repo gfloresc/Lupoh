@@ -2087,9 +2087,18 @@
     <kp  value="10000"/>
     <kd  value="0.1"/>
   </gazebo-->
-  
-  
 
+  <!-- Plugin para publicar pose y velocidad -->
+  <gazebo>
+    <plugin name="p3d_base_controller" filename="libgazebo_ros_p3d.so">
+      <alwaysOn>true</alwaysOn>
+      <updateRate>50.0</updateRate>
+      <bodyName>base_link</bodyName>
+      <topicName>lupoh_pose</topicName>
+      <frameName>map</frameName>
+      <gaussianNoise>0.0</gaussianNoise>
+    </plugin>
+  </gazebo>
 
 
   <!-- IMU sensor -->

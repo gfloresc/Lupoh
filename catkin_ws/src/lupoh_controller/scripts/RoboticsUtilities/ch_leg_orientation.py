@@ -9,6 +9,7 @@ trajectory_state = {
 }
 
 def generate_soft_trajectory(last_angles, target_angles, max_step=0.01):
+
     last_angles = np.array(last_angles)
     target_angles = np.array(target_angles)
     steps = []
@@ -44,6 +45,7 @@ def apply_soft_trajectory(last_angles, target_angles, lupoh_robot):
         #print('entroi')
     #    return target_angles
 
+
     if trajectory_state['active']:
         if trajectory_state['step_idx'] < len(trajectory_state['steps']):
             step = trajectory_state['steps'][trajectory_state['step_idx']]
@@ -55,7 +57,7 @@ def apply_soft_trajectory(last_angles, target_angles, lupoh_robot):
             return target_angles
 
     diff = target_angles - last_angles
-    if np.any(np.abs(diff) > 1.0):
+    if np.any(np.abs(diff) > 1.0) and (lupoh_robot.command.ch_conf_event == True):
         trajectory_state['steps'] = generate_soft_trajectory(last_angles, target_angles)
         trajectory_state['step_idx'] = 0
         trajectory_state['active'] = True
