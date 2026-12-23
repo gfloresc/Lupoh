@@ -1,2 +1,0 @@
-lupoh_controller
-/home/hugomoreno/Lupoh/catkin_ws/devel/.private/lupoh_controller/cmake.lock /home/hugomoreno/Lupoh/catkin_ws/devel/./cmake.lock

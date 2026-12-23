@@ -1,0 +1,15 @@
+# catkin
+catkin_ws/build/
+catkin_ws/devel/
+catkin_ws/logs/
+catkin_ws/install/
+.catkin_tools/
+
+# Python
+__pycache__/
+*.pyc
+
+# ROS recordings, editors, OS
+*.bag
+.vscode/
+.DS_Store

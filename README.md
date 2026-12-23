@@ -1,36 +1,88 @@
 # Lupoh
-In this repository you can find the code and videos about the article “Lupoh"
 
-funciones del mando de xbox 
-Boton A Rest el robot se movera en roll pitch y yaw utilizando y la posicion x,y,z del torso sin quitar el contacto del piso con utilizando las palancas y la cruz del mando.
-Boton B trot el robot caminara en el plano xy utilizando las palancas
-Boton c permite cambiar la configuracion de las patas << <> >> >< en un ciclo continuo (Falta generar una buena trancision entre estas configuraciones)
+*Lupoh* is a reconfigurable quadruped robot with twelve actuated joints. Its femur and tibia lengths, torso dimensions, and knee orientation can be adjusted, so that morphology can be treated as an experimental variable. This repository accompanies the article
 
-el boton de menu del control activa y desactiva la imu simulada
-los gatillos bajos del control aumentan o disminullen la distancia de desplazamiento del robot 
+> H. A. Moreno, L. A. Moreno, and G. Flores, "Lupoh: An open-source reconfigurable quadruped with a digital twin for morphology studies," submitted to *Mechatronics*.
 
+## Contents
 
-Notas del funcinamiento 
-se compila con catkin built, utilizando las librerias de cakin tools
-Lupoh_ROS_minima 3
-packages
+The repository is a catkin workspace (`catkin_ws`) with three ROS packages:
 
-communication AK:
-Paquete para la coneccion y calibración de los motores. 
-No es necesario para la simulacion.
+| Package | Purpose |
+|---|---|
+| `lupoh_comp_conf2` | Gazebo digital twin: robot model (URDF/xacro and meshes), joint controllers, worlds, and launch files |
+| `lupoh_controller` | Body posture and trot controllers, inverse kinematics, knee reversal |
+| `ramped_joy` | Converts raw joystick input into ramped commands, which avoids abrupt demands on the actuators |
 
-Lupoh_comp_conf2
-paquete que incluye los urss del robot, asi como los mundos y los gimnasios utilizados para las pruebas de concepto y validación.
+## Requirements
 
-	El launch all_simulation _launch se encarga de correr el inicio de diferentes nodos necesarios para la simulación como la entrada de  joystick. el nodo ramped_joystick que se encarga de convertir la entrada cuadrada del joystick a una señal de tipo rampa para suavizar el impacto electrico y mecanico. 
-	se inicializan los parámetros mecánicos del robot los cuales son las longitudes de las cuatro tibias y las cuatro piernas, asi como el largo y ancho del robot. el desplazamiento inicial de los efectores finales de cada pata en x,y y z. dichos parametros son utilizados para la modificacion del modelo simulado y la cinematica del robot de forma automatica.
-	se indica si se cuenta con IMU simulada y/o Real y se inicializan los parámetros para la marcha tiempo por paso y proporción entre el tiempo de vuelo y de contacto con el piso.
-	lupoh_controller actiba el nodo para el control del robot el cual incluye el control para marcha y orientación al estar parado.
-	por ultimo se lanza el nodo que corresponde a la simulación de gazebo y el modelo que deberá ser cargado el cual se encuentra el Lupo.launch. el mundo por defecto es “world/normal.world” y el urdf es LupohCompConf2_(mod).urdf el cual permite realizas las modificaciones de las longitudes de al modelo de firma automática.
-	La carpeta config incluye la configuración para los controladores de cada articulación.
+- Ubuntu 20.04, ROS Noetic, Gazebo 11, Python 3 with NumPy
+- An Xbox-type gamepad on `/dev/input/js0`
 
-Lupoh_controller
-	Este paquete incluye el control del robot Lupo. Inversekinematics realiza la cinemática inversa del robot teniendo como entrada la configuracion de las piernas, la posición de los efectores finales de cada pierna y la orientación y desplazamiento del cuerpo principal.
-	RobotController incluye los script para el control de trotgait y Rest del robot. asi mismo el scrip RobotControler inicia el nodo y manda los parámetros dados en el launch para la adaptación del robot. Robot_controller_gazebo inicializa los nodos
+```bash
+sudo apt install ros-noetic-desktop-full ros-noetic-joy ros-noetic-xacro ros-noetic-gazebo-ros-control \
+  ros-noetic-ros-controllers python3-catkin-tools python3-numpy gnome-terminal
+```
 
-mpu_data_python es un paquete creado para recibir los datos del giroscopio real (parece que no es la versión final hay que buscar la última y modificar)
+## Build and run
+
+```bash
+git clone https://github.com/HugoMorenoJ/Lupoh.git
+cd Lupoh/catkin_ws
+catkin build
+source devel/setup.bash
+export GAZEBO_MODEL_PATH=$(rospack find lupoh_comp_conf2)/launch/models:$GAZEBO_MODEL_PATH
+roslaunch lupoh_comp_conf2 all_simulation.launch
+```
+
+`all_simulation.launch` starts the joystick nodes, loads the robot parameters, starts the controller, writes the leg lengths into the robot model, and then launches Gazebo (`Lupoh.launch`) with the world `launch/world/normal.world`.
+
+## Gamepad
+
+| Input | Action |
+|---|---|
+| A | Posture mode: move the torso with all four feet on the ground |
+| B | Trot, velocity commands in the body frame |
+| X | Trot toward a position target in the global frame (simulation) |
+| Y | Next knee arrangement, in the cycle `<<`, `<>`, `>>`, `><` |
+| Menu (start) | Toggle roll/pitch compensation with the IMU |
+| View (back) | Trot modes: toggle automatic rest when there is no command |
+| LB / RB | Slower / faster command ramp |
+
+| Axis | Posture mode | Trot, body frame |
+|---|---|---|
+| Left stick, horizontal | Roll | Yaw rate |
+| Left stick, vertical | Torso height | |
+| Right stick, vertical | Pitch | Forward velocity |
+| Right stick, horizontal | Yaw | Lateral velocity |
+| D-pad | Longitudinal and lateral torso displacement | |
+
+## Changing the morphology
+
+The parameters are set in `lupoh_comp_conf2/launch/all_simulation.launch` (lengths in meters).
+
+| Parameter | Meaning |
+|---|---|
+| `RobLegFF`, `RobLegBF` | Femur length, front and back legs |
+| `RobLegFT`, `RobLegBT` | Tibia length, front and back legs |
+| `RobLegFS`, `RobLegBS` | Lateral hip offset, front and back legs |
+| `RobBodLen`, `RobBodWid` | Longitudinal and lateral hip separation used by the controller |
+| `default_height` | Initial torso height |
+| `dfx`, `dbx` | Longitudinal offset of the front and back feet |
+| `stance_time`, `swing_time`, `time_step` | Gait timing in seconds |
+
+The femur and tibia lengths are applied to both the controller and the simulated model. In this version, the torso dimensions are applied to the controller only; to simulate a different torso, the model must also be edited in `urdf/LupohCompConf2_(Base).urdf`.
+
+## Main topics
+
+| Topic | Type | Direction |
+|---|---|---|
+| `lupoh_joy/joy_ramped` | `sensor_msgs/Joy` | Input of the controller |
+| `lupoh_imu/base_link_orientation` | `sensor_msgs/Imu` | Simulated IMU |
+| `angulo_lupoh_real` | `geometry_msgs/Pose2D` | Physical IMU (`x`: roll, `y`: pitch) |
+| `lupoh_pose` | `nav_msgs/Odometry` | Simulated torso pose |
+| `/lupoh_controller/{FR,FL,BR,BL}_{H,F,T}/command` | `std_msgs/Float64` | Joint references: abduction (H), hip (F), knee (T) |
+
+## Acknowledgments
+
+The controller and joystick packages are based on [notspot_sim_py](https://github.com/lnotspotl/notspot_sim_py) by **lnotspotl**, which in turn builds on [spotMicro](https://github.com/mike4192/spotMicro) by **mike4192**. Part of the simulation models and worlds come from the [Gazebo models and worlds collection](https://github.com/leonhartyao/gazebo_models_worlds_collection) by leonhartyao. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
