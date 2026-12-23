@@ -25,7 +25,7 @@ Hugo A. Moreno<sup>1</sup> · Luis A. Moreno<sup>1</sup> · Gerardo Flores<sup>2
 
 ## Specifications
 
-| | |
+| Parameter | Value |
 |---|---|
 | Degrees of freedom | 12 (3 per leg) |
 | Mass | 19.25 kg |
