@@ -23,6 +23,12 @@ Hugo A. Moreno<sup>1</sup> · Luis A. Moreno<sup>1</sup> · Gerardo Flores<sup>2
 | ![Trot on hardware](docs/media/trot.gif) | ![Torso leveling on a tilting platform](docs/media/leveling.gif) | ![Slope and pillars in Gazebo](docs/media/digital_twin.gif) |
 | Real time | Playback ×2 | Playback ×2 |
 
+## Video
+
+<p align="center"><a href="https://youtu.be/ooReBjpYgUc"><img src="docs/media/video_cover.jpg" width="720" alt="Watch the supplementary video on YouTube"></a></p>
+
+<p align="center"><a href="https://youtu.be/ooReBjpYgUc">Watch the supplementary video on YouTube</a> (2:38)</p>
+
 ## Specifications
 
 | Parameter | Value |
