@@ -1,29 +1,32 @@
 #!/usr/bin/env python3
+"""Write the leg segment lengths from the parameter server into the robot model.
+
+Reads urdf/LupohCompConf2_(Base).urdf, replaces the length placeholders, and
+writes urdf/LupohCompConf2_(mod).urdf, which is the file loaded by Lupoh.launch.
+"""
+import os
+
+import rospkg
 import rospy
 
-RobLegFS = rospy.get_param('RobLegFS', '0.078')
-RobLegFF = rospy.get_param('RobLegFF', '0.177')
-RobLegFT = rospy.get_param('RobLegFT', '0.175')
+# placeholder in the base URDF: (ROS parameter, default length [m])
+LENGTHS = {
+    'len_lff': ('RobLegFF', 0.177),  # front femur
+    'len_lft': ('RobLegFT', 0.175),  # front tibia
+    'len_lbf': ('RobLegBF', 0.177),  # back femur
+    'len_lbt': ('RobLegBT', 0.175),  # back tibia
+}
 
-RobLegBS = rospy.get_param('RobLegBS', '0.078')
-RobLegBF = rospy.get_param('RobLegBF', '0.177')
-RobLegBT = rospy.get_param('RobLegBT', '0.175')
 
-p1 = 'len_lff'
-c1 = str(RobLegFF)
-p2 = 'len_lft'
-c2 = str(RobLegFT)
-p3 = 'len_lbf'
-c3 = str(RobLegBF)
-p4 = 'len_lbt'
-c4 = str(RobLegBT)
+def main():
+    urdf_dir = os.path.join(rospkg.RosPack().get_path('lupoh_comp_conf2'), 'urdf')
+    with open(os.path.join(urdf_dir, 'LupohCompConf2_(Base).urdf')) as f:
+        urdf = f.read()
+    for placeholder, (param, default) in LENGTHS.items():
+        urdf = urdf.replace(placeholder, str(rospy.get_param(param, default)))
+    with open(os.path.join(urdf_dir, 'LupohCompConf2_(mod).urdf'), 'w') as f:
+        f.write(urdf)
 
-urdf_or = open("/home/hugomoreno/Lupoh/catkin_ws/src/lupoh_comp_conf2/urdf/LupohCompConf2_(Base).urdf", "r").read()
-urdf_ch = urdf_or.replace(p1, c1)
-urdf_ch = urdf_ch.replace(p2, c2)
-urdf_ch = urdf_ch.replace(p3, c3)
-urdf_ch = urdf_ch.replace(p4, c4)
 
-with open("/home/hugomoreno/Lupoh/catkin_ws/src/lupoh_comp_conf2/urdf/LupohCompConf2_(mod).urdf", "w") as archivo:
-    archivo.write(urdf_ch)
-    archivo.close()
+if __name__ == '__main__':
+    main()
