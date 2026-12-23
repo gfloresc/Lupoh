@@ -1,8 +1,56 @@
-# Lupoh
+<h1 align="center">Lupoh</h1>
 
-*Lupoh* is a reconfigurable quadruped robot with twelve actuated joints. Its femur and tibia lengths, torso dimensions, and knee orientation can be adjusted, so that morphology can be treated as an experimental variable. This repository accompanies the article
+<p align="center"><b>An open-source quadruped robot with reconfigurable morphology and a digital twin</b></p>
 
-> H. A. Moreno, L. A. Moreno, and G. Flores, "Lupoh: An open-source quadruped robot with reconfigurable morphology and a digital twin," manuscript in preparation, 2026.
+<p align="center">
+Hugo A. Moreno<sup>1</sup> · Luis A. Moreno<sup>1</sup> · Gerardo Flores<sup>2</sup><br>
+<sup>1</sup> LAPyR, Center for Research in Optics, León, Mexico<br>
+<sup>2</sup> RAPTOR Lab, Texas A&amp;M International University, Laredo, TX, USA
+</p>
+
+<p align="center">
+<img alt="ROS Noetic" src="https://img.shields.io/badge/ROS-Noetic-22314E">
+<img alt="Gazebo 11" src="https://img.shields.io/badge/Gazebo-11-blue">
+<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green"></a>
+</p>
+
+![Lupoh prototype, digital twin, knee arrangements, and predicted operating bands](docs/media/overview.png)
+
+*Lupoh* is a quadruped robot with twelve actuated joints. Its femur and tibia lengths, torso dimensions, and knee orientation can be adjusted by hand, so that morphology can be treated as an experimental variable. A ROS/Gazebo digital twin shares the control software and geometric parameters of the physical robot.
+
+| Trot on hardware | Torso leveling | Digital twin |
+|:---:|:---:|:---:|
+| ![Trot on hardware](docs/media/trot.gif) | ![Torso leveling on a tilting platform](docs/media/leveling.gif) | ![Slope and pillars in Gazebo](docs/media/digital_twin.gif) |
+| Real time | Playback ×2 | Playback ×2 |
+
+## Specifications
+
+| | |
+|---|---|
+| Degrees of freedom | 12 (3 per leg) |
+| Mass | 19.25 kg |
+| Femur and tibia length | 200 ± 40 mm each |
+| Abduction-axis separation | 176 ± 20 mm |
+| Torso length | 525 ± 20 mm |
+| Knee orientation | 3 arrangements |
+| Actuators | 12 × T-Motor AK10-9 (38 N·m peak) |
+| Computer | NVIDIA Jetson AGX Xavier, ROS Noetic |
+| Command and state rate | 100 Hz |
+| Structure | Printed PLA/ABS/nylon and aluminium profiles |
+
+![Mechanical design and morphological adjustments](docs/media/morphology.jpg)
+
+## Results
+
+**Hardware and digital twin.** Under identical commands, the joint positions of the robot and its twin differ by 0.023 to 0.090 rad (rms) after compensating for an effective response delay of 76 ms. The figure shows the left hind leg during trot.
+
+<p align="center"><img src="docs/media/joint_tracking.png" width="620" alt="Joint trajectories of the left hind leg: reference, hardware, and digital twin"></p>
+
+**Torso leveling.** On a platform with tilt limits of ±10°, the rms torso errors are 0.017 rad in roll and 0.025 rad in pitch.
+
+**Morphology design space.** A quasi-static model predicts that reconfiguration extends the hip-height range in trot from 18.8–38.1 cm to 16.8–46.0 cm, and increases the torque-limited payload at a hip height of 25 cm from 2.0 to 11.5 kg, relative to the nominal configuration (200 mm segments). These values are model predictions, not measurements.
+
+![Payload and stride predicted by the quasi-static model](docs/media/design_space.png)
 
 ## Contents
 
@@ -82,6 +130,20 @@ The femur and tibia lengths are applied to both the controller and the simulated
 | `angulo_lupoh_real` | `geometry_msgs/Pose2D` | Physical IMU (`x`: roll, `y`: pitch) |
 | `lupoh_pose` | `nav_msgs/Odometry` | Simulated torso pose |
 | `/lupoh_controller/{FR,FL,BR,BL}_{H,F,T}/command` | `std_msgs/Float64` | Joint references: abduction (H), hip (F), knee (T) |
+
+## Citation
+
+The article is in preparation. Until it is published, please cite this repository as follows.
+
+```bibtex
+@unpublished{moreno2026lupoh,
+  author = {Moreno, Hugo A. and Moreno, Luis A. and Flores, Gerardo},
+  title  = {Lupoh: An open-source quadruped robot with reconfigurable morphology and a digital twin},
+  note   = {Manuscript in preparation},
+  year   = {2026},
+  url    = {https://github.com/HugoMorenoJ/Lupoh}
+}
+```
 
 ## Acknowledgments
 
