@@ -2,7 +2,7 @@
 
 *Lupoh* is a reconfigurable quadruped robot with twelve actuated joints. Its femur and tibia lengths, torso dimensions, and knee orientation can be adjusted, so that morphology can be treated as an experimental variable. This repository accompanies the article
 
-> H. A. Moreno, L. A. Moreno, and G. Flores, "Lupoh: An open-source reconfigurable quadruped with a digital twin for morphology studies," submitted to *Mechatronics*.
+> H. A. Moreno, L. A. Moreno, and G. Flores, "Lupoh: An open-source reconfigurable quadruped with a digital twin for morphology studies," manuscript in preparation, 2026.
 
 ## Contents
 
@@ -86,3 +86,7 @@ The femur and tibia lengths are applied to both the controller and the simulated
 ## Acknowledgments
 
 The controller and joystick packages are based on [notspot_sim_py](https://github.com/lnotspotl/notspot_sim_py) by **lnotspotl**, which in turn builds on [spotMicro](https://github.com/mike4192/spotMicro) by **mike4192**. Part of the simulation models and worlds come from the [Gazebo models and worlds collection](https://github.com/leonhartyao/gazebo_models_worlds_collection) by leonhartyao. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## License
+
+The original work in this repository is released under the [MIT License](LICENSE). Third-party components keep their own licenses, as listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). In particular, the bundled Gazebo models and worlds collection is distributed under GPL-3.0 and is not covered by the MIT License.
