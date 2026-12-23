@@ -2,7 +2,7 @@
 
 *Lupoh* is a reconfigurable quadruped robot with twelve actuated joints. Its femur and tibia lengths, torso dimensions, and knee orientation can be adjusted, so that morphology can be treated as an experimental variable. This repository accompanies the article
 
-> H. A. Moreno, L. A. Moreno, and G. Flores, "Lupoh: An open-source reconfigurable quadruped with a digital twin for morphology studies," manuscript in preparation, 2026.
+> H. A. Moreno, L. A. Moreno, and G. Flores, "Lupoh: An open-source quadruped robot with reconfigurable morphology and a digital twin," manuscript in preparation, 2026.
 
 ## Contents
 
