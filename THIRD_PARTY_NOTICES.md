@@ -71,6 +71,10 @@ SOFTWARE.
 
 Source: https://github.com/leonhartyao/gazebo_models_worlds_collection (GPL-3.0). It gathers models and worlds from several authors, some with their own licenses. Files under `catkin_ws/src/lupoh_comp_conf2/launch/models` and `launch/worlds`.
 
+## AK10-9 actuator model
+
+The files `cad/LPak10-9v1-1.SLDPRT` and `cad/LPak10-9v1-1.stp` are the actuator model provided by its manufacturer (T-Motor / CubeMars). They are included for reference only and are not covered by the MIT License.
+
 ## Other
 
 - The velocity ramp in `ramped_joystick.py` follows an example from https://github.com/osrf/rosbook (Apache-2.0).

@@ -16,7 +16,7 @@ Hugo A. Moreno<sup>1</sup> · Luis A. Moreno<sup>1</sup> · Gerardo Flores<sup>2
 
 ![Lupoh prototype, digital twin, knee arrangements, and predicted operating bands](docs/media/overview.png)
 
-*Lupoh* is a quadruped robot with twelve actuated joints. Its femur and tibia lengths, torso dimensions, and knee orientation can be adjusted by hand, so that morphology can be treated as an experimental variable. A ROS/Gazebo digital twin shares the control software and geometric parameters of the physical robot.
+*Lupoh* is a quadruped robot with twelve actuated joints. Its femur and tibia lengths, torso dimensions, and knee orientation can be adjusted by hand, so that morphology can be treated as an experimental variable. A ROS/Gazebo digital twin shares the control software and leg geometry of the physical robot.
 
 | Trot on hardware | Torso leveling | Digital twin |
 |:---:|:---:|:---:|
@@ -41,26 +41,32 @@ Hugo A. Moreno<sup>1</sup> · Luis A. Moreno<sup>1</sup> · Gerardo Flores<sup>2
 | Knee orientation | 3 arrangements |
 | Actuators | 12 × T-Motor AK10-9 (38 N·m peak) |
 | Computer | NVIDIA Jetson AGX Xavier, ROS Noetic |
-| Command and state rate | 100 Hz |
+| Nominal command rate | 100 Hz |
 | Structure | Printed PLA/ABS/nylon and aluminium profiles |
 
 ![Mechanical design and morphological adjustments](docs/media/morphology.jpg)
 
 ## Results
 
-**Hardware and digital twin.** Under identical commands, the joint positions of the robot and its twin differ by 0.023 to 0.090 rad (rms) after compensating for an effective response delay of 76 ms. The figure shows the left hind leg during trot.
+**Hardware and digital twin.** Under identical commands, the joint positions of the robot and its twin differ by 0.023 to 0.092 rad (rms) across four recordings after applying a common time shift of 76 ms. The figure shows the left hind leg during trot.
 
 <p align="center"><img src="docs/media/joint_tracking.png" width="620" alt="Joint trajectories of the left hind leg: reference, hardware, and digital twin"></p>
 
 **Torso leveling.** On a platform with tilt limits of ±10°, the rms torso errors are 0.017 rad in roll and 0.025 rad in pitch.
 
-**Morphology design space.** A quasi-static model predicts that reconfiguration extends the hip-height range in trot from 18.8–38.1 cm to 16.8–46.0 cm, and increases the torque-limited payload at a hip height of 25 cm from 2.0 to 11.5 kg, relative to the nominal configuration (200 mm segments). These values are model predictions, not measurements.
+**Morphology design space.** A quasi-static model predicts that shortening the femur and tibia from 200 to 160 mm reduces the maximum motor torque required to support the robot in trot by 31% at a hip height of 25 cm (from 17.2 to 11.9 N·m). With half the peak torque allocated to static support, the short, nominal, and long configurations together cover hip heights from 16.8 to 46.0 cm, compared with 18.8 to 38.1 cm for the nominal one. These values are model predictions, not measurements.
 
 ![Payload and stride predicted by the quasi-static model](docs/media/design_space.png)
 
 ## Contents
 
-The repository is a catkin workspace (`catkin_ws`) with three ROS packages:
+| Folder | Contents |
+|---|---|
+| `catkin_ws` | ROS workspace with the controller and the digital twin |
+| `cad` | Mechanical design in SolidWorks, with adjustable legs ([details](cad/README.md)) |
+| `analysis` | Python scripts for the design space and the hardware/twin comparison ([details](analysis/README.md)) |
+
+The workspace contains three ROS packages:
 
 | Package | Purpose |
 |---|---|
@@ -157,4 +163,4 @@ The controller and joystick packages are based on [notspot_sim_py](https://githu
 
 ## License
 
-The original work in this repository is released under the [MIT License](LICENSE). Third-party components keep their own licenses, as listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). In particular, the bundled Gazebo models and worlds collection is distributed under GPL-3.0 and is not covered by the MIT License.
+The original work in this repository, including the mechanical design, is released under the [MIT License](LICENSE). Third-party components keep their own licenses, as listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). In particular, the bundled Gazebo models and worlds collection is distributed under GPL-3.0 and is not covered by the MIT License.
