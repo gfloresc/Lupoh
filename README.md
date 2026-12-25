@@ -25,9 +25,9 @@ Hugo A. Moreno<sup>1</sup> · Luis A. Moreno<sup>1</sup> · Gerardo Flores<sup>2
 
 ## Video
 
-<p align="center"><a href="https://youtu.be/ooReBjpYgUc"><img src="docs/media/video_cover.jpg" width="720" alt="Watch the supplementary video on YouTube"></a></p>
+<p align="center"><a href="https://youtu.be/rInXlXoXPR0"><img src="docs/media/video_cover.jpg" width="720" alt="Watch the supplementary video on YouTube"></a></p>
 
-<p align="center"><a href="https://youtu.be/ooReBjpYgUc">Watch the supplementary video on YouTube</a> (2:38)</p>
+<p align="center"><a href="https://youtu.be/rInXlXoXPR0">Watch the supplementary video on YouTube</a> (2:38)</p>
 
 ## Specifications
 
