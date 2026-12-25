@@ -87,7 +87,7 @@ sudo apt install ros-noetic-desktop-full ros-noetic-joy ros-noetic-xacro ros-noe
 ## Build and run
 
 ```bash
-git clone https://github.com/HugoMorenoJ/Lupoh.git
+git clone https://github.com/gfloresc/Lupoh.git
 cd Lupoh/catkin_ws
 catkin build
 source devel/setup.bash
@@ -153,7 +153,7 @@ The article is in preparation. Until it is published, please cite this repositor
   title  = {Lupoh: An open-source quadruped robot with reconfigurable morphology and a digital twin},
   note   = {Manuscript in preparation},
   year   = {2026},
-  url    = {https://github.com/HugoMorenoJ/Lupoh}
+  url    = {https://github.com/gfloresc/Lupoh}
 }
 ```
 
